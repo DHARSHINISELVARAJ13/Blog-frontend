@@ -12,9 +12,14 @@ const ListBlog = () => {
   const fetchBlogs = async () => {
     try {
       setLoading(true);
-      const { data } = await axios.get('/api/admin/blogs');
+      const { data } = await axios.get('/api/admin/verified-blogs');
       if (data.success) {
-        setBlogs(data.blogs);
+        if (!data.blogs || data.blogs.length === 0) {
+          toast('No verified blogs found', { icon: 'ℹ️' })
+          setBlogs([])
+        } else {
+          setBlogs(data.blogs);
+        }
       } else {
         toast.error(data.message);
       }
@@ -55,14 +60,8 @@ const ListBlog = () => {
     <div className='flex-1 p-6 bg-blue-50/50'>
       <div className='max-w-6xl mx-auto'>
         {/* Header */}
-        <div className='flex items-center justify-between mb-6'>
+        <div className='mb-6'>
           <h1 className='text-2xl font-bold text-gray-800'>Manage Blogs</h1>
-          <button 
-            onClick={() => window.location.href = '/admin/addBlog'}
-            className='bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors'
-          >
-            Add New Blog
-          </button>
         </div>
 
         {/* Tab Navigation */}
